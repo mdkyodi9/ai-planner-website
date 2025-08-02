@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Custom Planners - Design Your Perfect Organizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neutral-bg: #F8F9FA;
+            --neutral-text: #212529;
+            --neutral-accent: #6C757D;
+            --colorful-bg: #FFFBF7;
+            --colorful-text: #3E3B39;
+            --colorful-accent: #FF6B6B;
+            --modern-bg: #FFFFFF;
+            --modern-text: #1C2833;
+            --modern-accent: #4A90E2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .theme-neutral {
+            background-color: var(--neutral-bg);
+            color: var(--neutral-text);
+        }
+
+        .theme-colorful {
+            background-color: var(--colorful-bg);
+            color: var(--colorful-text);
+        }
+
+        .theme-modern {
+            background-color: var(--modern-bg);
+            color: var(--modern-text);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--neutral-accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        
+        .theme-colorful .cta-button {
+            background-color: var(--colorful-accent);
+        }
+        
+        .theme-modern .cta-button {
+            background-color: var(--modern-accent);
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--neutral-accent);
+        }
+        
+        .theme-colorful .section-header p {
+            color: var(--colorful-accent);
+        }
+
+        .theme-modern .section-header p {
+            color: var(--modern-accent);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            text-align: left;
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            max-width: 50%;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--neutral-accent);
+        }
+        
+        .hero-visuals {
+            position: relative;
+            width: 50%;
+            height: 500px;
+            background-image: url('placeholder-planner-visual.jpg');
+            background-size: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content, .hero-visuals {
+                max-width: 100%;
+                width: 100%;
+            }
+            .hero-visuals {
+                height: 300px;
+                margin-top: 2rem;
+            }
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--neutral-text);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Variety & Personalization Sections */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        .testimonial-block {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            padding: 2rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+        }
+
+        .testimonial-block p {
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--neutral-text);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body class="theme-neutral">
+
+<div id="root">
+    
+    <div style="text-align: center; padding: 1rem;">
+        <button onclick="document.body.className='theme-neutral'">Neutral</button>
+        <button onclick="document.body.className='theme-colorful'">Colorful</button>
+        <button onclick="document.body.className='theme-modern'">Modern</button>
+    </div>
+
+    <section class="hero-banner container">
+        <div class="hero-content">
+            <h1>Create Your Perfect Planner with AI.</h1>
+            <p>自定义您的专属Planner</p>
+            <p>Our intelligent system crafts a planner that’s uniquely yours—from cover to core layout.</p>
+            <a href="#" class="cta-button">Start Customizing Your Planner</a>
+        </div>
+        <div class="hero-visuals" alt="A customizable planner cover with a name, and a live preview of different layouts.">
+            </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Your Productivity, Powered by AI</h2>
+            <p>我们核心优势</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>AI-Powered Personalization</h3>
+                <p>AI驱动的个性化</p>
+                <p>Generate unique cover designs with your name, photos, or quotes. The possibilities are limitless.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Flexible Layouts & Pages</h3>
+                <p>灵活的布局和页面</p>
+                <p>Choose from over 25+ layout types and add extra pages like budget trackers, meal plans, and more.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Quality & Durability</h3>
+                <p>优质和耐用性</p>
+                <p>Crafted with premium materials, glossy or matte covers, and your choice of binding.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Modular & Expandable</h3>
+                <p>模块化和可扩展</p>
+                <p>Customize your planner with drag-and-drop modular pages and optional accessory packs.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Find Your Perfect Match</h2>
+            <p>多样的planner类型</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="placeholder-daily-planner.jpg" alt="A daily goal planner layout.">
+                <div class="card-content">
+                    <h3>Daily Goal Planners</h3>
+                    <p>每日目标计划者</p>
+                    <p>Designed for focused, day-to-day productivity and goal tracking.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="placeholder-weekly-planner.jpg" alt="A weekly planner layout with two pages.">
+                <div class="card-content">
+                    <h3>Weekly & Monthly Planners</h3>
+                    <p>周和月计划者</p>
+                    <p>Perfect for long-term scheduling and a bird's-eye view of your month.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="placeholder-teacher-planner.jpg" alt="A classroom/teacher-focused planner.">
+                <div class="card-content">
+                    <h3>Teacher Planners</h3>
+                    <p>教师planner</p>
+                    <p>Specialized layouts for lesson planning, grading, and classroom organization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Make It Truly Yours</h2>
+            <p>个性化选项</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="placeholder-cover-themes.jpg" alt="Examples of planner covers in neutral, colorful, and modern styles.">
+                <div class="card-content">
+                    <h3>Cover & Theme Customization</h3>
+                    <p>封面和主题定制</p>
+                    <p>Choose from Neutral, Colorful, or Modern themes to match your personal style.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="placeholder-stickers.jpg" alt="Various sticker sets and accessories for planners.">
+                <div class="card-content">
+                    <h3>Stickers & Accessories</h3>
+                    <p>贴纸和配件</p>
+                    <p>Add sticker sets, accessory packs, and tab dividers to complete your planner.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="placeholder-live-preview.jpg" alt="A live preview of a planner changing as the user selects different options.">
+                <div class="card-content">
+                    <h3>Live Preview Module</h3>
+                    <p>实时预览模块</p>
+                    <p>See your design come to life in real-time as you customize pages, themes, and stickers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Premium Quality & Finishing</h2>
+            <p>高品质特性和配件</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="placeholder-premium-covers.jpg" alt="Close-up of a premium quality glossy planner cover.">
+                <div class="card-content">
+                    <h3>Cover & Binding Options</h3>
+                    <p>封面和装订选项</p>
+                    <p>Glossy, matte, or fabric covers. Disc-bound or coil-bound for maximum flexibility.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="placeholder-accessories.jpg" alt="A set of planner accessories including tabs and pen holders.">
+                <div class="card-content">
+                    <h3>Illustrations & Accessories</h3>
+                    <p>插图和配件</p>
+                    <p>Enhance your planner with beautifully illustrated pages and functional accessories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Designed for Success</h2>
+            <p>专注生产力和组织</p>
+        </div>
+        <div class="hero-banner" style="flex-direction: row-reverse;">
+            <div class="hero-content">
+                <h2>Boost Your Productivity</h2>
+                <p>提高生产力</p>
+                <p>Our planners are more than just a calendar—they're a framework for setting goals, tracking habits, and staying organized.</p>
+            </div>
+            <div class="hero-visuals" style="background-image: url('placeholder-productivity-diagram.jpg');" alt="A diagram showing how planners help with goal-setting and scheduling."></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Who It’s For & What They Say</h2>
+            <p>目标受众和使用场景</p>
+        </div>
+        <div class="testimonials-carousel">
+            <div class="testimonial-block">
+                <p>"This planner has completely changed how I manage my students and my personal life. The custom layouts are a lifesaver!"</p>
+                <p>“这个planner彻底改变了我管理学生和个人生活的方式。自定义布局简直是救命稻草！”</p>
+                <p><strong>— Jane D., Teacher</strong></p>
+            </div>
+            <div class="testimonial-block">
+                <p>"As a professional, staying organized is key. The AI customization made it so easy to get exactly what I needed."</p>
+                <p>“作为一名专业人士，保持井井有条是关键。AI定制功能让我轻松获得我需要的一切。”</p>
+                <p><strong>— Mark S., Professional</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="container">
+        <div class="section-header">
+            <h2>Gallery</h2>
+            <p>画廊</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <img src="placeholder-gallery-1.jpg" alt="A photo of a customized planner.">
+            </div>
+            <div class="card">
+                <img src="placeholder-gallery-2.jpg" alt="A photo of a customized planner.">
+            </div>
+            <div class="card">
+                <img src="placeholder-gallery-3.jpg" alt="A photo of a customized planner.">
+            </div>
+            <div class="card">
+                <img src="placeholder-gallery-4.jpg" alt="A photo of a customized planner.">
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center; padding: 4rem 2rem;">
+        <h2>Ready to get organized?</h2>
+        <p>准备好整理你的生活了吗？</p>
+        <a href="#" class="cta-button">Start Customizing Your Planner</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 AI Planners. All Rights Reserved.</p>
+        <p>联系我们 | 客户支持 | 社交媒体</p>
+        <div>
+            <a href="#">Contact Us</a> |
+            <a href="#">Customer Support</a> |
+            <a href="#">Social Links</a>
+        </div>
+    </footer>
+</div>
+<script>
+    // Placeholder for React component logic for theme switching
+    // In a real implementation, this would be handled by React state and props.
+    function setTheme(theme) {
+        document.body.className = 'theme-' + theme;
+    }
+</script>
+
+</body>
+</html>
